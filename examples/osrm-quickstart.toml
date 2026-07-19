@@ -1,0 +1,42 @@
+# Example osrm-quickstart configuration.
+#
+# Copy this to the root of your project as `osrm-quickstart.toml`. The nearest
+# such file found walking upwards from the working directory is loaded
+# automatically; CLI flags always win over anything set here.
+#
+# A `[quickstart]` table is also accepted if you would rather keep this inside a
+# file that holds other tool config.
+
+region = "europe/germany/berlin"
+
+# osrm | valhalla
+engine = "osrm"
+
+# mld | ch. MLD builds in a fraction of the memory CH needs and supports live
+# traffic updates; CH answers queries faster. Start with MLD.
+algorithm = "mld"
+
+# OSRM: car | bicycle | foot, or a path to a .lua file placed in data_dir.
+# Valhalla: a costing name such as auto, bicycle, pedestrian, truck.
+profile = "car"
+
+# Extract, graph files and state.json all live here.
+data_dir = "./osrm-data"
+
+# Host port the endpoint is published on.
+port = 5000
+
+# Name of the served container, used by `docker logs` and `docker stop`.
+container_name = "osrm-quickstart"
+
+# Cap every container's memory. Useful on shared machines; also makes an
+# over-large CH build fail fast instead of swapping the host to death.
+# memory_limit = "12g"
+
+# Pin the images rather than tracking :latest in anything reproducible.
+# image = "ghcr.io/project-osrm/osrm-backend:v5.27.1"
+
+# How long to wait for the endpoint to answer a real route request, and how
+# often to poll while waiting.
+health_timeout = 120.0
+health_interval = 2.0
